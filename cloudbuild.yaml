@@ -1,0 +1,47 @@
+steps:
+  # Step 1: Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '--target'
+      - 'runner'
+      - '-t'
+      - 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/wiranusa/app:$COMMIT_SHA'
+      - '.'
+
+  # Step 2: Push image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/wiranusa/app:$COMMIT_SHA'
+
+  # Step 3: Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'wiranusa-ai'
+      - '--region'
+      - 'asia-southeast2'
+      - '--image'
+      - 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/wiranusa/app:$COMMIT_SHA'
+      - '--platform'
+      - 'managed'
+      - '--cpu'
+      - '2'
+      - '--memory'
+      - '2Gi'
+      - '--concurrency'
+      - '40'
+      - '--min-instances'
+      - '1'
+      - '--cpu-boost'
+      - '--set-secrets'
+      - 'GEMINI_API_KEY=gemini-api-key:latest'
+      - '--no-allow-unauthenticated'
+      - '--service-account'
+      - 'wiranusa-sa@$PROJECT_ID.iam.gserviceaccount.com'
+
+images:
+  - 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/wiranusa/app:$COMMIT_SHA'

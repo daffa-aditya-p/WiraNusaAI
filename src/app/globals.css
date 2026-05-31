@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-emerald: #10b981;
+  --color-neon-amber: #f59e0b;
+  --color-neon-rose: #f43f5e;
+  --color-neon-blue: #6366f1;
+  --color-gold-xp: #fbbf24;
+  --color-space-bg: #020617;
+  --color-space-card: rgba(15, 23, 42, 0.65);
+  --color-border-glow: rgba(16, 185, 129, 0.25);
+
+  --animate-cyber-blink: cyber-blink 2s ease-in-out infinite;
+  --animate-scanline: scanline 12s linear infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-radar-spin: radar-spin 10s linear infinite;
+  --animate-text-glitch: text-glitch 5s ease-in-out infinite;
+
+  @keyframes cyber-blink {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6)); }
+    50% { opacity: 0.35; filter: none; }
+    52% { opacity: 0.85; }
+    54% { opacity: 0.25; }
+    56% { opacity: 0.95; }
+  }
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.2); }
+    50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.45); border-color: rgba(16, 185, 129, 0.55); }
+  }
+  @keyframes radar-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes text-glitch {
+    0%, 95%, 100% { transform: translate(0); text-shadow: none; }
+    96% { transform: translate(-2px, 1px); text-shadow: -2px 0 #f43f5e, 2px 0 #10b981; }
+    97% { transform: translate(1px, -1px); text-shadow: 2px -1px #f43f5e, -2px 1px #10b981; }
+    98% { transform: translate(-1px, 2px); text-shadow: -1px 2px #f43f5e, 1px -2px #10b981; }
+    99% { transform: translate(2px, -2px); text-shadow: 2px -2px #f43f5e, -2px 2px #10b981; }
+  }
+}
+
+:root {
+  --space-bg: #020617;
+  --space-card: rgba(15, 23, 42, 0.65);
+  --neon-emerald: #10b981;
+  --neon-amber: #f59e0b;
+  --neon-rose: #f43f5e;
+  --neon-blue: #6366f1;
+  --gold-xp: #fbbf24;
+  --text-primary: #f1f5f9;
+  --text-muted: #64748b;
+  --border-glow: rgba(16, 185, 129, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--space-bg);
+  color: var(--text-primary);
+  /* Apply Next.js local font variables strictly for maximum sharpness */
+  font-family: var(--font-outfit), var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Cyber Grid background */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+}
+
+/* CRT Scanline background overlay - reduced opacity to 0.15 for ultra-clean readability */
+.scanlines-overlay::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%);
+  z-index: 9999;
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* Tech panel with corner elements */
+.tech-panel {
+  position: relative;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 25px rgba(2, 6, 23, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.tech-panel::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 14px; height: 14px;
+  border-top: 3px solid var(--neon-emerald);
+  border-left: 3px solid var(--neon-emerald);
+  pointer-events: none;
+}
+
+.tech-panel::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 14px; height: 14px;
+  border-bottom: 3px solid var(--neon-emerald);
+  border-right: 3px solid var(--neon-emerald);
+  pointer-events: none;
+}
+
+/* Secondary tech panel (Red / Warning style) */
+.tech-panel-danger {
+  position: relative;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.tech-panel-danger::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 14px; height: 14px;
+  border-top: 3px solid var(--neon-rose);
+  border-left: 3px solid var(--neon-rose);
+  pointer-events: none;
+}
+
+.tech-panel-danger::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 14px; height: 14px;
+  border-bottom: 3px solid var(--neon-rose);
+  border-right: 3px solid var(--neon-rose);
+  pointer-events: none;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: var(--text-primary);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Custom scrollbar for tactical lists */
+.tactical-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.3) rgba(15, 23, 42, 0.5);
+}
+
+.tactical-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tactical-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.tactical-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(16, 185, 129, 0.3);
+  border-radius: 20px;
+}
+
+.tactical-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(16, 185, 129, 0.6);
+}
+/* EOF: src/app/globals.css */

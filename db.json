@@ -1,0 +1,50 @@
+{
+  "profiles": [
+    {
+      "username": "Daffa",
+      "passwordHash": "$2a$10$/MhJ6luDpqS6ZHzQZ/KAGOWnreE5qqvmps1TV4p6m5FmzbCmk/3Zq",
+      "gender": "male",
+      "selectedSkin": "arsitek",
+      "userLevel": 1,
+      "totalXP": 0
+    },
+    {
+      "username": "rehan",
+      "passwordHash": "2095967cb6bb5c4213c72ddc7f0971ab749eddc04ca3cc5aae081bddce01afa5",
+      "gender": "female",
+      "selectedSkin": "void-shadow",
+      "userLevel": 1,
+      "totalXP": 0
+    }
+  ],
+  "missionLogs": [
+    {
+      "threat_level": "CRITICAL",
+      "tactic_blueprint": "Initiate immediate evacuation of affected zones and establish emergency shelters. Deploy rapid response teams for search and rescue, and provide humanitarian aid.",
+      "affected_region": "Sumatera Utara",
+      "recommended_agency": "BNPB",
+      "xp_reward": 220,
+      "coordinate": {
+        "x": 120,
+        "y": 140
+      },
+      "id": "d4f09a90-8997-4f72-945c-fa9571fa7db2",
+      "timestamp": 1780061893670,
+      "query": "Gunung Sinabung di Sumatra Utara mengalami erupsi vulkanik berskala besar, memuntahkan abu panas sejauh 15 kilometer."
+    },
+    {
+      "threat_level": "CRITICAL",
+      "tactic_blueprint": "Immediately activate tsunami early warning systems and initiate mass evacuation procedures for coastal areas. Deploy search and rescue teams and establish emergency shelters.",
+      "affected_region": "Jawa Barat",
+      "recommended_agency": "BNPB",
+      "xp_reward": 250,
+      "coordinate": {
+        "x": 280,
+        "y": 210
+      },
+      "id": "45224da1-71e4-4f14-96b0-bf6ecd78107a",
+      "timestamp": 1780061147791,
+      "query": "Peringatan dini gempa gempa berkekuatan 8.4 SR di lepas pantai selatan Jawa Barat, berpotensi memicu gelombang tsunami tinggi."
+    }
+  ]
+}
